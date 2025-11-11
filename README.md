@@ -102,3 +102,32 @@ Automated risk-based validation framework.
 Predictive load balancing and failover algorithms.
 
 Measurable reduction in misconfigurations and performance degradation across environments.
+
+🚀 Deployment Guide
+
+Setup Kubernetes Cluster
+
+minikube start --cpus=4 --memory=8192
+
+
+Install Helm Charts
+
+helm install icap-operator ./charts/icap-operator
+helm install policy-engine ./charts/env-policy-engine
+
+
+Apply Environment Configurations
+
+kubectl apply -f manifests/dev/
+kubectl apply -f manifests/staging/
+kubectl apply -f manifests/prod/
+
+
+Start MEDS Control Plane
+
+python3 meds/main.py
+
+
+Access Unified Dashboard
+
+http://localhost:8080/dashboard
